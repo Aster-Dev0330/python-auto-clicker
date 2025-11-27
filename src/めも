@@ -1,0 +1,13 @@
+
+
+わからんこと
+
+・「matchTemplate」の精度が「locateOnScreen」に比べて悪い
+
+・「imwrite」が相対パスしか通らない
+
+・「rectangle」でマッチ範囲を囲うとx,yが反転してる？
+
+・ジュピターにできてパイソンファイルでできない事
+->「pyautogui.locateOnScreen」がpyファイルでは画像ファイルを開けない
+->「imread」がpyファイルでは画像ファイルを開けない

@@ -13,12 +13,14 @@ if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.abspath(__file__))
 
     # 2. 画像ファイルへの相対パスを指定
-    new_image_file = "assets\\new_img.jpg" # 例えば、スクリプトと同じフォルダにあるdataフォルダの中にある場合
-    target_image_file = "assets\\出撃.png"
+    new_image_file = "assets/new_img.png"
+    target_image_file = "assets/target_image.png"  #ターゲット画像
 
     # 3. 絶対パスを構築
     new_image_path = os.path.join(script_dir, new_image_file)
     target_image_path = os.path.join(script_dir, target_image_file)
+
+    print(new_image_path)
 
     #------------------------------------------------------
     new_image = np.array(img_screenshot, dtype=np.uint8)
@@ -54,8 +56,6 @@ if __name__ == "__main__":
     # スクリーンショット画像から物体検出
     result = cv2.matchTemplate(new_image, target_image, cv2.TM_CCORR_NORMED)
 
-    print(target_image)
-
     # 検出結果の最大値を取得
     min_val, max_val, min_loc, max_loc = cv2.minMaxLoc(result)
 
@@ -71,4 +71,4 @@ if __name__ == "__main__":
     cv2.rectangle(new_image, top_left, bottom_right, (255, 255, 0), 2)
 
     # 画像保存
-    cv2.imwrite('new_img.jpg', new_image)
+    cv2.imwrite('src/assets/new_Targeting_img.png' , new_image)

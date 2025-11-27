@@ -36,9 +36,6 @@ def find_and_click(image_path: str = TARGET_IMAGE_FILENAME) -> bool:
 
 
 
-
-
-
         # デスクトップ全体から画像を探す
         image_location = pyautogui.locateOnScreen(full_path, confidence=CONFIDENCE_LEVEL)
         
@@ -68,7 +65,7 @@ def _SetTargetImageArray(target_path: str = TARGET_IMAGE_FILENAME):
     try:
         target_file_data = np.fromfile(target_image_fullPath, dtype=np.uint8)
     except FileNotFoundError:
-        print(f"エラー: ファイルが見つかりません: {target_image_fullPath}")
+        print("エラー: ファイルが見つかりません: {target_image_fullPath}")
         exit()
 
     # 2. OpenCVでデコードする (この段階ではパスの文字コード問題は関係ない)
