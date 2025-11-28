@@ -15,29 +15,13 @@ def find_and_click(image_path: str = TARGET_IMAGE_FILENAME) -> bool:
     """
     # config.pyで設定したファイル名を使用　絶対パスの作成
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    full_path = os.path.join("assets", image_path)
+    full_path = os.path.join("src\\assets\\", image_path)
     full_path = os.path.join(script_dir, full_path)
 
     try:
-        #デスクトップ全体をスクショ・色変換
-        img_screenshot = pyautogui.screenshot()
-        new_image = np.array(img_screenshot, dtype=np.uint8)
-        new_image = cv2.cvtColor(new_image, cv2.COLOR_BGR2RGB) #色変換
-        #ターゲット情報取得
-        target_img = _SetTargetImageArray()
         
-        # スクリーンショット画像から物体検出
-        result = cv2.matchTemplate(new_image, target_img, cv2.TM_CCORR_NORMED)
-
-        if result:
-            pass
-        else:
-            pass
-
-
-
         # デスクトップ全体から画像を探す
-        image_location = pyautogui.locateOnScreen(full_path, confidence=CONFIDENCE_LEVEL)
+        image_location = pyautogui.locateOnScreen("src\\assets\\start_btn_image.png", confidence=CONFIDENCE_LEVEL)
         
         if image_location:
             # 画像が見つかった場合、その領域の中央座標を取得してクリック
@@ -46,7 +30,7 @@ def find_and_click(image_path: str = TARGET_IMAGE_FILENAME) -> bool:
             return True, f"画像を見つけ、座標 ({center_x}, {center_y}) をクリックしました。"
         else:
             return False, f"デスクトップ上で画像 '{image_path}' が見つかりませんでした。"
-
+        
     except pyautogui.ImageNotFoundException:
         # locateOnScreen() の呼び出し自体でファイルが見つからない場合に発生
         return False, f"画像ファイル '{full_path}' が見つからないか、処理に失敗しました。"

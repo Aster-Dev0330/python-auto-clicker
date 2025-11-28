@@ -1,7 +1,7 @@
 # config.py
 
 # 検索対象の画像ファイル名 (assetsフォルダ内を想定)
-TARGET_IMAGE_FILENAME = "target_image.png"
+TARGET_IMAGE_FILENAME = "start_btn_image.png"
 
 # 画像が見つからなかった場合に待機する時間（秒）
 WAIT_TIME = 1 

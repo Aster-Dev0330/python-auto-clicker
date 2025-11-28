@@ -5,8 +5,7 @@
 ・「matchTemplate」の精度が「locateOnScreen」に比べて悪い
 
 ・「imwrite」が相対パスしか通らない
-
-・「rectangle」でマッチ範囲を囲うとx,yが反転してる？
+→　実行場所（デバッグ場所と通常実行）
 
 ・ジュピターにできてパイソンファイルでできない事
 ->「pyautogui.locateOnScreen」がpyファイルでは画像ファイルを開けない

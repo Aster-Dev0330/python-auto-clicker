@@ -20,8 +20,6 @@ if __name__ == "__main__":
     new_image_path = os.path.join(script_dir, new_image_file)
     target_image_path = os.path.join(script_dir, target_image_file)
 
-    print(new_image_path)
-
     #------------------------------------------------------
     new_image = np.array(img_screenshot, dtype=np.uint8)
 
@@ -30,6 +28,10 @@ if __name__ == "__main__":
     new_image = cv2.cvtColor(new_image, cv2.COLOR_BGR2RGB) #色変換
 
     cv2.imwrite(new_image_path, new_image)
+
+    template = cv2.imread('src\\assets\\target_image.png')
+    cv2.imwrite('src\\assets\\target_image_test.png', template)
+
 
 
     # 1. ファイルをバイナリ（生のデータ）として読み込む
@@ -62,7 +64,11 @@ if __name__ == "__main__":
     # スクリーンショット内のテンプレート位置を計算
     h, w, _ = target_image.shape
     top_left = max_loc
-    bottom_right = (top_left[0] + h, top_left[1] + w)
+    bottom_right = (top_left[0] + w, top_left[1] + h)
+
+
+
+    image_location = pyautogui.locateOnScreen('src\\assets\\target_image.png', confidence=0.7)
 
 
 
